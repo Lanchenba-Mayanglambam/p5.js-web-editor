@@ -31,7 +31,6 @@ describe('<FileNode />', () => {
 
   const renderFileNode = (fileType, extraProps = {}) => {
     const props = {
-      ...extraProps,
       id: '0',
       name: fileType === 'folder' ? 'afolder' : 'test.js',
       fileType,
@@ -49,7 +48,8 @@ describe('<FileNode />', () => {
       hideFolderChildren: jest.fn(),
       openUploadFileModal: jest.fn(),
       setProjectName: jest.fn(),
-      showToast: jest.fn()
+      showToast: jest.fn(),
+      ...extraProps
     };
 
     const mockFiles = [
@@ -190,6 +190,31 @@ describe('<FileNode />', () => {
 
       await waitFor(() => expect(props.updateFileName).not.toHaveBeenCalled());
       await expectFileNameToBe(props.name);
+    });
+
+    it('shows disabled upload file option with tooltip when unauthenticated', () => {
+      const props = renderFileNode('folder', { authenticated: false });
+
+      const uploadButton = screen.getByText('Upload file');
+      expect(uploadButton).toHaveAttribute('aria-disabled', 'true');
+      expect(uploadButton).toHaveClass('tooltipped');
+      expect(uploadButton).toHaveAttribute(
+        'aria-label',
+        'Log in to upload files'
+      );
+
+      fireEvent.click(uploadButton);
+      expect(props.openUploadFileModal).not.toHaveBeenCalled();
+    });
+
+    it('opens upload file modal when authenticated', () => {
+      const props = renderFileNode('folder', { authenticated: true });
+
+      const uploadButton = screen.getByText('Upload file');
+      expect(uploadButton).not.toHaveAttribute('aria-disabled');
+
+      fireEvent.click(uploadButton);
+      expect(props.openUploadFileModal).toHaveBeenCalledWith(props.id);
     });
   });
 });

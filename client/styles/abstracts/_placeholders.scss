@@ -236,6 +236,30 @@
       }
     }
 	}
+	& li:has(button[aria-disabled='true']) {
+		cursor: not-allowed;
+
+		& button[aria-disabled='true'] {
+			@include themify() {
+				color: getThemifyVariable('button-nav-inactive-color');
+			}
+			cursor: not-allowed;
+		}
+
+		&:hover {
+			@include themify() {
+				background-color: transparent;
+				color: getThemifyVariable('button-nav-inactive-color');
+			}
+
+			& button[aria-disabled='true'],
+			& .tooltip-wrapper button[aria-disabled='true'] {
+				@include themify() {
+					color: getThemifyVariable('button-nav-inactive-color');
+				}
+			}
+		}
+	}
 }
 
 %dropdown-open-left {

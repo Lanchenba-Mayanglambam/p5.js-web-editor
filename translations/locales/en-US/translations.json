@@ -304,6 +304,7 @@
     "AddFileARIA": "add file",
     "UploadFile": "Upload file",
     "UploadFileARIA": "upload file",
+    "UploadFileTooltipUnauthenticated": "Log in to upload files",
     "Rename": "Rename",
     "Delete": "Delete"
   },

@@ -13,6 +13,7 @@ import DownArrowIcon from '../../../images/down-filled-triangle.svg';
 import FolderRightIcon from '../../../images/triangle-arrow-right.svg';
 import FolderDownIcon from '../../../images/triangle-arrow-down.svg';
 import FileTypeIcon from './FileTypeIcon';
+import { Tooltip } from '../../../common/Tooltip';
 
 function parseFileName(name) {
   const nameArray = name.split('.');
@@ -356,16 +357,33 @@ const FileNode = ({
                       {t('FileNode.AddFile')}
                     </button>
                   </li>
-                  {authenticated && (
-                    <li>
+                  <li>
+                    {authenticated ? (
                       <button
                         aria-label={t('FileNode.UploadFileARIA')}
                         onClick={handleClickUploadFile}
+                        className="sidebar__file-item-option"
                       >
                         {t('FileNode.UploadFile')}
                       </button>
-                    </li>
-                  )}
+                    ) : (
+                      <Tooltip
+                        content={t('FileNode.UploadFileTooltipUnauthenticated')}
+                      >
+                        <button
+                          aria-label={t('FileNode.UploadFileARIA')}
+                          aria-disabled
+                          className="sidebar__file-item-option"
+                          onClick={(e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
+                          }}
+                        >
+                          {t('FileNode.UploadFile')}
+                        </button>
+                      </Tooltip>
+                    )}
+                  </li>
                 </>
               )}
               <li>
